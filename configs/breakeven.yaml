@@ -1,0 +1,129 @@
+name: breakeven_nigeria_h2_v3
+
+
+run:
+  name: Nigeria_H2_baseline_v3i
+  solver: gurobi
+  mip_gap: 0.05
+  timelimit_s: 1800
+  tee: false
+  seed: 42
+
+solve:
+  mip_gap: 0.05
+  timelimit_s: 1800
+  seed: 42
+  backend: gurobi
+  tee: false
+
+pruning:
+  max_dist_km: 650
+  k_out: 25
+  k_in: 25
+
+topology:
+  max_dist_km: 650
+  k_out: 25
+  k_in: 25
+  ensure_port_reachability: true
+  k_site2port: 2
+  k_port2site: 25
+  synthesize_missing_edges: true
+
+prices:
+  h2_price_per_tonne: null  # set to null to run breakeven
+  carbon_price_per_tonne: 0.0
+  ch4_dom_price_per_mmbtu: 2.42 # domestic market price
+  ch4_bonny_price_per_mmbtu: 4.0 # export market price
+  ch4_price_per_mmbtu: 1.10  # feedstock cost
+  electricity_price_excl_fuel_gas_per_kwh: 0.04
+
+technology:
+  capture_rate: 0.90
+  smr_capacity_factor: 0.85
+  ccs_capacity_factor: 0.85
+
+
+costs:
+  site_activation_cost_per_year: 10000000.0
+  smr_fixed_cost_per_year: 46623200.0
+  smr_variable_cost_per_tonne_per_year: 850.0
+  co2_capture_cost_factor_per_smr: 0.22
+  co2_sequestration_cost_per_tonne_co2: 23.0
+
+  h2_pipe_capex_cost_per_km_per_year: 283000.0
+  h2_pipe_fixed_opex_cost_per_year: 24700000.0
+  h2_inlet_compression_capex_cost_per_year: 1216000.0
+  h2_inlet_compression_fixed_opex_per_year: 505000.0
+  h2_inlet_compression_var_opex_per_tonne: 28.8
+  h2_pipe_interconnection_cost_annualized: 36500.0
+
+  ch4_pipe_capex_cost_per_km_per_year: 210000.0
+  ch4_pipe_opex_cost_per_tonne_per_km_per_year: 0.019
+  ch4_inlet_compression_capex_per_year: 620000.0
+  ch4_inlet_compression_var_opex_per_tonne_ch4: 0.362
+  ch4_pipe_interconnection_cost_annualized: 18000.0
+
+  return_requirement: 0.10
+  discount_rate: 0.09
+  project_lifetime_years: 30.0
+
+physics:
+  ch4_density_kg_per_m3: 0.68
+  ch4_heat_mj_per_kg: 55.56
+  h2_heat_mj_per_kg: 120.0
+  mj_per_mmbtu: 1055.0556
+  co2_per_h2_prod_kg_per_kg: 9.9
+  capture_rate: 0.90
+  methane_gas_composition_fraction: 0.90
+  #tonne_ch4_per_tonne_h2: 4.22
+  smr_capacity_factor: 0.90
+  ccs_capacity_factor: 0.90
+
+  smr_gas_requirement_tonnes_per_tonne_h2: 3.0
+  ccs_gas_requirement_tonnes_per_tonne_h2: 0.68
+  h2_inlet_compression_var_gas_requirement_tonnes_per_tonne_h2: 0.144
+  other_utility_gas_tonnes_per_tonne_h2: 0.362
+
+  ch4_inlet_compression_var_gas_requirement_tonnes_per_tonne_ch4: 0.0028
+
+  h2_inlet_compression_var_electricity_use_kwh_per_tonne_h2: 700.0
+  ch4_inlet_compression_var_electricity_use_kwh_per_tonne_ch4: 7.2
+
+
+network:
+  h2_single_export_port: true
+
+
+options:
+  min_export_tonnes_per_year: 1000.0
+  max_ch4_export_tonnes_per_year_bonny: 100000000.0
+  eps_tie_break: 1.0e-6
+  max_ch4_export_capacity_tonnes_per_year: 50000000.0
+  min_smr_production_tonnes_per_year: 54750.0
+  max_smr_production_tonnes_per_year: 237250.0
+  ship_max_tonnes: 2000000.0
+  min_h2_pipe_throughput_tpy: 10.0
+  port_requires_smr_active: true
+  min_h2_port_inbound_tpy: 500.0
+
+
+breakeven:
+  abs_tolerance_price_per_tonne: 10.0
+  absolue_tolerance_profit: 50000.0
+  max_iterations: 25
+  min_h2_tonnes_per_year: 0.05
+  bracket_high_per_tonne: 20000     # initial upper bound for H₂ price search
+  abs_tolerance_per_tonne: 10       # price convergence tolerance ($/t)
+  early_mip_gap: 0.25               # relaxed gap for bracket/bisection iterations
+  early_timelimit_s: 120
+  final_mip_gap: 0.05               # tight gap for the final report run
+  final_timelimit_s: 1800
+
+scenarios:
+  compute_breakeven: true  # compute only for the baseline by default
+  freeze_infrastructure_from: false
+
+
+
+

@@ -1,0 +1,10 @@
+sweep:
+  ch4_price_local_per_mmbtu:  {values: [0.90, 1.10, 2.42]}
+  ch4_price_export_per_mmbtu: {values: [0.90, 4.00, 8.00]}
+  h2_price_per_tonne:         {values: [1000.0, 4000.0, 12000.0]}
+  carbon_price_per_tonne:     {values: [0, 100.0, 200.0]}
+  smr_capacity_factor:        {values: [0.20, 0.85, 0.98]}
+  co2_capture_rate:           {values: [0.65, 0.90, 0.99]}
+  h2_pipe_capex_cost_per_km_per_year_mult:  {values: [0.5, 1.0, 2.0]}
+  ch4_pipe_capex_cost_per_km_per_year_mult: {values: [0.5, 1.0, 2.0]}
+  smr_fixed_cost_per_year_mult:      {values: [0.5, 1.0, 2.0]}

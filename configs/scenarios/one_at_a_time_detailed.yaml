@@ -1,0 +1,18 @@
+# One-at-a-time sensitivity analysis with 5 steps per parameter
+# This provides more granular sensitivity curves for tornado diagrams
+
+sweep:
+  # Price parameters
+  ch4_price_local_per_mmbtu:  {values: [0.90, 1.10, 1.66, 2.21, 2.42]}  # Local CH4 feedstock price
+  ch4_price_export_per_mmbtu: {values: [0.90, 2.68, 4.45, 6.23, 8.00]}  # Export CH4 price (Bonny)
+  h2_price_per_tonne:         {values: [1000.0, 3750.0, 6500.0, 9250.0, 12000.0]}  # H2 export price
+  carbon_price_per_tonne:     {values: [0.0, 50.0, 100.0, 150.0, 200.0]}  # CO2 penalty price
+
+  # Technology parameters
+  smr_capacity_factor:        {values: [0.20, 0.395, 0.59, 0.785, 0.98]}  # SMR capacity factor
+  co2_capture_rate:           {values: [0.50, 0.635, 0.77, 0.905, 0.97]}  # CO2 capture rate
+
+  # Cost multipliers (applied to baseline costs)
+  h2_pipe_capex_cost_per_km_per_year_mult:  {values: [0.5, 0.875, 1.25, 1.625, 2.0]}  # H2 pipeline capex multiplier
+  ch4_pipe_capex_cost_per_km_per_year_mult: {values: [0.5, 0.875, 1.25, 1.625, 2.0]}  # CH4 pipeline capex multiplier
+  smr_fixed_cost_per_year_mult:        {values: [0.5, 0.875, 1.25, 1.625, 2.0]}  # SMR fixed cost multiplier

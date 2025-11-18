@@ -1,0 +1,9 @@
+lhs:
+  seed: 123
+  variables:
+    prices.h2_price_per_tonne: {low: 1000, high: 12000}
+    prices.ch4_dom_price_per_mmbtu: {low: 0.90, high: 2.42}
+    prices.ch4_bonny_price_per_mmbtu: {low: 0.90, high: 8.00}
+    prices.carbon_price_per_tonne: {low: 0, high: 200}
+    physics.smr_capacity_factor: {low: 0.20, high: 0.98}
+    physics.capture_rate: {low: 0.50, high: 0.97}

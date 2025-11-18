@@ -1,0 +1,8 @@
+pyyaml>=6.0.1
+pandas>=2.2.2
+numpy>=2.0.0
+# pyomo & solvers 
+# pyomo>=6.7.0
+# geopandas
+# shapely
+# folium

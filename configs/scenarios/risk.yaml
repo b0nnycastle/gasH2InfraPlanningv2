@@ -1,0 +1,27 @@
+# Investment Risk Assessment Configuration
+# Post-investment price sensitivity with fixed infrastructure
+
+# This config is used with the run_investment_risk function
+# which first solves the base case, then varies prices with infrastructure frozen
+
+
+risk:
+  # H2 price sensitivity (primary revenue driver)
+  h2_price_scenarios:
+    key: h2_price_per_tonne
+    values: [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000]
+
+  # CH4 export price sensitivity (secondary revenue)
+  ch4_export_price_scenarios:
+    key: ch4_bonny_price_per_mmbtu
+    values: [0.90, 1.50, 2.00, 2.50, 3.00, 3.50, 4.00, 5.00, 6.00, 7.00, 8.00]
+
+  # CH4 local feedstock price sensitivity (cost driver)
+  ch4_feedstock_price_scenarios:
+    key: ch4_price_per_mmbtu
+    values: [0.90, 1.00, 1.10, 1.30, 1.50, 1.70, 1.90, 2.10, 2.30, 2.42]
+
+  # Combined H2 and CH4 price scenarios (2D risk surface)
+  combined_risk_2d:
+    h2_prices: [2000, 4000, 6000, 8000, 10000, 12000]
+    ch4_export_prices: [1.0, 2.0, 3.0, 4.0, 6.0, 8.0]
